@@ -1,1 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حجز موعد — ibtissama</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Tajawal','Cairo',sans-serif;background:#F0FDFA;color:#1E293B;line-height:1.7;padding:20px;}
+.booking-box{max-width:520px;margin:30px auto;background:#fff;border-radius:20px;padding:32px 26px;box-shadow:0 15px 40px rgba(0,0,0,0.08);border-top:6px solid #0F766E;}
+.logo{text-align:center;font-size:28px;font-weight:900;color:#115E59;margin-bottom:6px;}
+.sub{text-align:center;color:#64748B;font-size:14px;margin-bottom:26px;}
+label{display:block;font-weight:800;font-size:14px;color:#115E59;margin-bottom:6px;margin-top:14px;}
+input,select{width:100%;padding:14px;border:2px solid #CBD5E1;border-radius:12px;font-size:15px;font-family:inherit;}
+input:focus,select:focus{outline:none;border-color:#0F766E;}
+.btn{width:100%;padding:16px;margin-top:22px;background:#F97316;color:#fff;border:none;border-radius:12px;font-size:18px;font-weight:900;cursor:pointer;font-family:inherit;}
+.btn:hover{background:#EA580C;}
+.success{display:none;text-align:center;padding:30px 10px;}
+.success h3{color:#047857;font-size:24px;margin-bottom:10px;}
+.success p{color:#475569;margin-bottom:18px;}
+.wa-btn{display:inline-block;background:#25D366;color:#fff;padding:12px 24px;border-radius:10px;font-weight:800;text-decoration:none;}
+</style>
+</head>
+<body>
 
+<div class="booking-box" id="form-box">
+  <div class="logo" id="clinic-name">🦷 عيادة الأسنان</div>
+  <div class="sub">احجز موعدك بسهولة وسنتواصل معك للتأكيد</div>
+
+  <label>الاسم الكامل</label>
+  <input type="text" id="p-name" placeholder="اكتب اسمك الكامل">
+
+  <label>رقم الهاتف</label>
+  <input type="tel" id="p-phone" placeholder="05xxxxxxxx">
+
+  <label>الخدمة المطلوبة</label>
+  <select id="p-service">
+    <option value="فحص وتشخيص">فحص وتشخيص — 2000 دج</option>
+    <option value="تبييض أسنان (ليزر)">تبييض أسنان (ليزر) — 25000 دج</option>
+    <option value="تقويم أسنان معدني">تقويم أسنان معدني — 60000 دج</option>
+    <option value="حشو تجميلي">حشو تجميلي — 4000 دج</option>
+    <option value="تنظيف وتلميع الجير">تنظيف وتلميع الجير — 5000 دج</option>
+  </select>
+
+  <label>التاريخ المفضل</label>
+  <input type="date" id="p-date">
+
+  <button class="btn" onclick="submitBooking()">تأكيد الحجز</button>
+</div>
+
+<div class="booking-box success" id="success-box">
+  <div style="font-size:60px;margin-bottom:10px;">✅</div>
+  <h3>تم استلام طلب الحجز!</h3>
+  <p id="success-msg">سنتواصل معك قريباً لتأكيد الموعد.</p>
+  <a id="wa-confirm" href="#" target="_blank" class="wa-btn">💬 تأكيد عبر واتساب</a>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const clinic = params.get('clinic') || 'عيادة الأسنان';
+document.getElementById('clinic-name').textContent = '🷷 ' + clinic;
+document.title = 'حجز موعد — ' + clinic;
+
+function submitBooking(){
+  const name = document.getElementById('p-name').value.trim();
+  const phone = document.getElementById('p-phone').value.trim();
+  const service = document.getElementById('p-service').value;
+  const date = document.getElementById('p-date').value;
+
+  if(!name || !phone){
+    alert('يرجى إدخال الاسم ورقم الهاتف');
+    return;
+  }
+
+  const booking = { name, phone, service, date, clinic, createdAt: new Date().toISOString() };
+
+  const existing = JSON.parse(localStorage.getItem('ibtissama_bookings') || '[]');
+  existing.push(booking);
+  localStorage.setItem('ibtissama_bookings', JSON.stringify(existing));
+
+  const waText = `مرحباً، أريد تأكيد حجز موعد:%0A👤 الاسم: ${name}%0A📞 الهاتف: ${phone}%0A🦷 الخدمة: ${service}%0A📅 التاريخ: ${date || 'غير محدد'}%0A🏥 العيادة: ${clinic}`;
+  document.getElementById('wa-confirm').href = `https://wa.me/213660792177?text=${waText}`;
+
+  document.getElementById('form-box').style.display = 'none';
+  document.getElementById('success-box').style.display = 'block';
+}
+</script>
+</body>
+</html>
