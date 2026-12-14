@@ -1227,6 +1227,21 @@ function apptStatusLabel(s){ return {confirmed:'مؤكد',pending:'معلق',att
 
 // ===== Init =====
 initDB();
+   // --- كود الروابط الديناميكية للعيادات ---
+const urlParams = new URLSearchParams(window.location.search);
+const clinicName = urlParams.get('clinic');
+if (clinicName) {
+    setTimeout(() => {
+        const logo = document.querySelector('.landing-logo');
+        if(logo) logo.innerHTML = `🦷 ${clinicName}`;
+        const brand = document.querySelector('.login-brand');
+        if(brand) brand.innerText = clinicName;
+        const sidebar = document.getElementById('sidebar-clinic');
+        if(sidebar) sidebar.innerText = clinicName;
+        const clinicInput = document.getElementById('set-name');
+        if(clinicInput) clinicInput.value = clinicName;
+    }, 500);
+}
 </script>
 </body>
 </html>
