@@ -1176,9 +1176,7 @@ function drawFunnelChart(data){
 }
 
 // ===== Booking Page =====
-function renderBookingPage(){ document.getElementById('public-url').textContent = `ibtissama.dz/${DB.clinic.slug}`; document.getElementById('public-service-select').innerHTML = DB.services.map(s=>`<option>${s.name} — ${s.price} دج</option>`).join(''); }
-function copyBookingUrl(){ navigator.clipboard?.writeText(`https://ibtissama.dz/${DB.clinic.slug}`).then(()=>toast('✅ تم نسخ الرابط','success')).catch(()=>toast('ibtissama.dz/'+DB.clinic.slug,'success')); }
-
+function renderBookingPage(){ document.getElementById('public-url').textContent = `naouialilou-prog.github.io/Ibtissama/${DB.clinic.slug}`; document.getElementById('public-service-select').innerHTML = DB.services.map(s=>`<option>${s.name} — ${s.price} دج</option>`).join(''); }
 // ===== Settings =====
 function renderSettings(){
   document.getElementById('set-name').value = DB.clinic.name; document.getElementById('set-phone').value = DB.clinic.phone; document.getElementById('set-address').value = DB.clinic.address; document.getElementById('set-whatsapp').value = DB.clinic.whatsapp;
